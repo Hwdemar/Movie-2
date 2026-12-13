@@ -7,18 +7,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -q CCloud-Enhanced-Source.zip
+        run: unzip -q CCloud-Netflix.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      
-      - name: Build
+      - name: Build release APK
         working-directory: CCloud-2.0.0
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: CCloud-debug-apk
-          path: CCloud-2.0.0/app/build/outputs/apk/debug/*.apk
+          name: CCloud-release-apk
+          path: CCloud-2.0.0/app/build/outputs/apk/release/*.apk
